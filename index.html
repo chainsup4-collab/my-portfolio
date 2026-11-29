@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darren Kyle Espino | Workflow Automation Portfolio</title>
+<meta name="description" content="n8n workflows and internal portals by Darren Kyle Espino that replace email chasing with live, automated processes.">
+<meta name="theme-color" content="#F3F6FA">
+<meta property="og:title" content="Darren Kyle Espino | Workflow Automation Portfolio">
+<meta property="og:description" content="n8n workflows and internal portals that replace email chasing with live, automated processes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1B2E'/%3E%3Cpath d='M14 40h14l8-16h14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='40' r='5' fill='%231C4ED8'/%3E%3Ccircle cx='50' cy='24' r='5' fill='%231C4ED8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#F3F6FA; --card:#FFFFFF; --ink:#0E1B2E; --muted:#4B5B73; --line:#CBD6E5; --grid:#E1E8F2;
+  --blue:#1C4ED8; --blue-soft:#E3EBFD; --blue-line:#B9CBF6;
+  --rust:#B23A24; --rust-soft:#FBE9E4; --rust-line:#E8B7AB;
+  --amber:#8A5A00; --amber-soft:#FDF0D2; --amber-line:#EBCB86;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.bar .name{font:700 1.05rem var(--display);letter-spacing:-.01em;text-decoration:none}
+.bar nav{display:flex;gap:22px;font-size:.95rem;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+
+/* hero */
+.hero{position:relative;padding:56px 0 72px}
+.hero::before{content:"";position:absolute;inset:-90px calc(50% - 50vw) 0;z-index:-1;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:36px 36px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+h1{font:700 clamp(2.5rem,7vw,4.9rem)/1.02 var(--display);letter-spacing:-.038em;margin:0;max-width:15ch}
+.lead{max-width:60ch;margin:26px 0 0;font-size:1.2rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 .95rem var(--body);text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* sections */
+section{padding:20px 0 64px;scroll-margin-top:12px}
+.head{max-width:62ch;margin-bottom:28px}
+h2{font:700 clamp(1.7rem,3.6vw,2.3rem)/1.1 var(--display);letter-spacing:-.025em;margin:0 0 10px}
+.head p{margin:0;color:var(--muted)}
+h3{font:700 1.3rem/1.2 var(--display);letter-spacing:-.015em;margin:0}
+
+/* n8n workflow cards */
+.wf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.2vw,34px);margin-bottom:20px}
+.wf-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px 24px}
+.wf p{max-width:64ch;margin:10px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.tags li{font-size:.82rem;font-weight:500;padding:3px 10px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+
+/* pipeline: the one memorable element */
+.flow{display:flex;align-items:stretch;margin:26px 0 4px;padding:0;list-style:none}
+.node{flex:1 1 0;min-width:0;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:11px 13px;line-height:1.3}
+.node b{display:block;font-weight:600;font-size:.95rem}
+.node span{display:block;margin-top:3px;color:var(--muted);font-size:.82rem}
+.join{flex:0 0 26px;align-self:center;height:2px;background:var(--ink);position:relative;animation:drawx .5s ease-out both;animation-delay:calc(.35s + var(--i)*.2s)}
+.join::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+@keyframes drawx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes drawy{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.outcomes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-size:.85rem;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue)}
+.chip.stop{background:var(--rust-soft);border-color:var(--rust-line);color:var(--rust)}
+.chip.human{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber)}
+
+/* portals */
+.portals{display:grid;grid-template-columns:1.35fr 1fr;grid-template-areas:"rfs eco" "rfs plm";gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.pcard p{margin:10px 0 22px;color:var(--muted)}
+.pcard .btn{margin-top:auto}
+.rfs{grid-area:rfs;padding:clamp(24px,3vw,34px)}
+.rfs h3{font-size:1.7rem}
+.eco{grid-area:eco}.plm{grid-area:plm}
+.shift{width:100%;margin:6px 0 26px;display:grid;gap:10px}
+.shift div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.shift div.after{background:var(--blue-soft);border-color:var(--blue-line)}
+.shift small{font-size:.8rem;font-weight:600;color:var(--muted)}
+.shift div.after small{color:var(--blue)}
+.shift strong{font-weight:600}
+
+/* other work */
+.minor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.minor .pcard{border-radius:10px;padding:20px}
+.minor h3{font-size:1.1rem}
+.minor p{margin:6px 0 16px}
+.link{font-weight:600;margin-top:auto;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.link:hover{color:var(--blue)}
+
+footer{border-top:1px solid var(--line);padding:28px 0 44px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:var(--muted);font-size:.95rem}
+footer nav{display:flex;gap:22px}
+footer a{font-weight:500;color:var(--ink);text-underline-offset:5px}
+
+@media (max-width:760px){
+  .bar nav{gap:16px;font-size:.9rem}
+  .portals{grid-template-columns:1fr;grid-template-areas:"rfs" "eco" "plm"}
+  .flow{flex-direction:column}
+  .join{flex:0 0 22px;width:2px;height:22px;align-self:center;animation-name:drawy}
+  .join::after{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .join{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="name" href="#top">Darren Kyle Espino</a>
+    <nav aria-label="Sections">
+      <a href="#workflows">Workflows</a>
+      <a href="#portals">Portals</a>
+      <a href="#other">Other work</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Workflow automation that replaces email chasing.</h1>
+      <p class="lead">I'm a mechanical engineering graduate who builds n8n workflows and internal portals for manufacturing teams. My work swaps long email threads for live dashboards, automated reminders and clear data checks.</p>
+      <div class="cta">
+        <a class="btn" href="#workflows">See the workflows</a>
+        <a class="btn ghost" href="#portals">Open the portals</a>
+      </div>
+    </div>
+
+    <!-- n8n workflows -->
+    <section id="workflows" aria-labelledby="wf-title">
+      <div class="head">
+        <h2 id="wf-title">Automation workflows</h2>
+        <p>Two n8n workflows that show how I handle bad data, branching rules and human review.</p>
+      </div>
+
+      <article class="wf">
+        <div class="wf-top">
+          <h3>Order intake with validation</h3>
+          <!-- To change the link, replace the href below. -->
+          <a class="btn ghost" href="https://chainsupp.app.n8n.cloud/workflow/9kbYqZ4zbATJ09AY" target="_blank" rel="noopener">Open workflow in n8n</a>
+        </div>
+        <p>An order arrives by webhook and its amount is checked first. Missing or non-numeric amounts are rejected with a clear error. Valid orders go to review or auto-approval by value, get logged to Google Sheets, and the sender receives a reply.</p>
+        <ol class="flow" aria-label="Workflow steps">
+          <li class="node"><b>Webhook</b><span>Order arrives</span></li>
+          <li class="join" style="--i:0" aria-hidden="true"></li>
+          <li class="node"><b>Validate amount</b><span>Missing or non-numeric</span></li>
+          <li class="join" style="--i:1" aria-hidden="true"></li>
+          <li class="node"><b>Route by value</b><span>Review or auto-approve</span></li>
+          <li class="join" style="--i:2" aria-hidden="true"></li>
+          <li class="node"><b>Log order</b><span>Google Sheets</span></li>
+          <li class="join" style="--i:3" aria-hidden="true"></li>
+          <li class="node"><b>Reply</b><span>Sent to the sender</span></li>
+        </ol>
+        <ul class="outcomes">
+          <li class="chip stop">Invalid amount: error reply</li>
+          <li class="chip human">Needs review</li>
+          <li class="chip">Auto-approved</li>
+        </ul>
+        <ul class="tags"><li>n8n</li><li>Webhook</li><li>Data validation</li><li>Google Sheets</li></ul>
+      </article>
+
+      <article class="wf">
+        <div class="wf-top">
+          <h3>AI message sorter</h3>
+          <!-- To change the link, replace the href below. -->
+          <a class="btn ghost" href="https://chainsupp.app.n8n.cloud/workflow/Dda9z7u54sAk1m5E" target="_blank" rel="noopener">Open workflow in n8n</a>
+        </div>
+        <p>An LLM reads each customer message and labels it refund, shipping, review or other. Strict routing rules and a fallback decide where it goes next, and uncertain cases are sent to a person. I tested it against several prompt-injection attempts.</p>
+        <ol class="flow" aria-label="Workflow steps">
+          <li class="node"><b>Message</b><span>Customer message arrives</span></li>
+          <li class="join" style="--i:0" aria-hidden="true"></li>
+          <li class="node"><b>Classify</b><span>LLM labels the message</span></li>
+          <li class="join" style="--i:1" aria-hidden="true"></li>
+          <li class="node"><b>Route</b><span>Strict rules and a fallback</span></li>
+          <li class="join" style="--i:2" aria-hidden="true"></li>
+          <li class="node"><b>Hand off</b><span>Right team or a person</span></li>
+        </ol>
+        <ul class="outcomes">
+          <li class="chip">Clear label: routed by rules</li>
+          <li class="chip human">Uncertain: sent to a person</li>
+          <li class="chip stop">Injection attempts: tested</li>
+        </ul>
+        <ul class="tags"><li>n8n</li><li>LLM</li><li>Prompt design</li><li>Human review</li></ul>
+      </article>
+    </section>
+
+    <!-- portals -->
+    <section id="portals" aria-labelledby="portals-title">
+      <div class="head">
+        <h2 id="portals-title">Company portals</h2>
+        <p>Three request-management portals I built with AI assistance (Claude Code) for a battery manufacturer. They are live and hosted by the company's IT team. Each demo opens as a standalone page.</p>
+      </div>
+
+      <div class="portals">
+        <article class="pcard rfs">
+          <h3>RFS Portal</h3>
+          <p>Request-for-Schedule requests used to live in email threads of 50 to 100 messages, with one person chasing every owner by hand. One live dashboard now tracks each request through 16 stages and 10 stage owners, and 180 people across 13 departments use it.</p>
+          <div class="shift">
+            <div><small>Before</small><strong>1 to 3 months per request</strong></div>
+            <div class="after"><small>Now</small><strong>1 to 3 weeks per request</strong></div>
+          </div>
+          <a class="btn" href="RFS-Portal-Demo.html" target="_blank" rel="noopener">Open RFS demo</a>
+        </article>
+
+        <article class="pcard eco">
+          <h3>ECO Portal</h3>
+          <p>An engineering change order portal used by 30 supervisors across all departments.</p>
+          <a class="btn ghost" href="ECO-Portal-standalone.html" target="_blank" rel="noopener">Open ECO demo</a>
+        </article>
+
+        <article class="pcard plm">
+          <h3>PLM Intake Portal</h3>
+          <p>An intake portal that sends requests down the right route: testing, engineering change, new project or packaging.</p>
+          <a class="btn ghost" href="PLM-Intake-Portal-standalone.html" target="_blank" rel="noopener">Open intake demo</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- other work -->
+    <section id="other" aria-labelledby="other-title">
+      <div class="head">
+        <h2 id="other-title">Other web projects</h2>
+      </div>
+      <div class="minor">
+        <article class="pcard">
+          <h3>Motolite Learning Portal</h3>
+          <p>A demonstration of an employee learning portal.</p>
+          <a class="link" href="Motolite-Learning-Portal-STANDALONE.html" target="_blank" rel="noopener">Open demo</a>
+        </article>
+        <article class="pcard">
+          <h3>ARMY GEN</h3>
+          <p>A demonstration of the ARMY GEN website.</p>
+          <a class="link" href="army-gen-standalone.html" target="_blank" rel="noopener">Open demo</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Darren Kyle G. Espino, Bulacan, Philippines</span>
+    <nav aria-label="Contact">
+      <a href="https://github.com/chainsup4-collab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/darren-kyle-espino-82497a206/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:darrenespino44@gmail.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
